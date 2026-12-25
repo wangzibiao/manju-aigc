@@ -15,6 +15,16 @@
 - **积分与运营体系**：用户与代理体系、套餐 / 卡密 / 支付、计费矩阵、动态倍率、模型渠道配置与调用日志
 - **多端形态**：Web 工作台、`/console` 创作台、管理后台，以及 Electron 桌面客户端
 
+## 界面预览
+
+![首页](./screenshots/home.jpg)
+
+| 创作工作台 | 漫剧视频带货 |
+| --- | --- |
+| ![创作工作台](./screenshots/workbench.jpg) | ![漫剧视频带货](./screenshots/comic.jpg) |
+| **场景工作台** | **电商主图视觉规划** |
+| ![场景工作台](./screenshots/scenarios.jpg) | ![电商主图视觉规划](./screenshots/ecommerce.jpg) |
+
 ## 技术栈
 
 - **框架**：Next.js 16（App Router）、React 19、TypeScript strict
@@ -109,6 +119,7 @@ scripts/            # 构建、启动、Worker、种子数据脚本
 tests/              # Vitest 自动化测试
 desktop/            # Electron 桌面客户端
 public/             # 静态资源
+screenshots/        # README 界面预览截图
 .agents/ .claude/   # 可选：Agent 辅助工作流
 ```
 
