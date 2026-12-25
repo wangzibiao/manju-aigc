@@ -123,6 +123,12 @@ screenshots/        # README 界面预览截图
 .agents/ .claude/   # 可选：Agent 辅助工作流
 ```
 
+## 打赏&支持&交流群
+<img width="300" height="411" alt="打赏支持" src="https://github.com/user-attachments/assets/ecb5ee00-7783-49c3-b6b6-d3057215b510" />
+<img width="300" height="532" alt="QQ交流群" src="https://github.com/user-attachments/assets/ac795106-9a55-43c4-b615-1a59be5d7688" />
+
+
+
 ## 参与贡献
 
 请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。安全漏洞请通过 [SECURITY.md](./SECURITY.md) 中的方式私下报告。
