@@ -1,0 +1,1 @@
+ALTER TABLE "billing_matrix" ADD COLUMN "price_tiers" jsonb DEFAULT '{}'::jsonb NOT NULL;

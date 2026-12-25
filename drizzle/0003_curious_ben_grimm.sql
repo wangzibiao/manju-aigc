@@ -1,0 +1,1 @@
+ALTER TABLE "admin_accounts" ADD COLUMN "agent_id" integer DEFAULT 0 NOT NULL;

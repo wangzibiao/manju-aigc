@@ -1,0 +1,1 @@
+ALTER TABLE "image_project_edges" ADD COLUMN "source_handle" varchar(32);

@@ -1,0 +1,1 @@
+ALTER TABLE "billing_matrix" ADD COLUMN "dynamic_rules" jsonb DEFAULT '{}'::jsonb NOT NULL;

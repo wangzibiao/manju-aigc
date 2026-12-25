@@ -1,0 +1,1 @@
+ALTER TABLE "inspirations" ADD COLUMN "description" text DEFAULT '' NOT NULL;

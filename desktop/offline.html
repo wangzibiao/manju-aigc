@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>屾哥漫剧 · 连接本地服务</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 20% 20%, #e8f1ff, #f7f9fc 55%, #ffffff);
+        color: #1f2937;
+      }
+      main {
+        width: min(560px, calc(100vw - 48px));
+        padding: 40px 36px;
+        border-radius: 20px;
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #fff7ed;
+        color: #c2410c;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      h1 { margin: 18px 0 8px; font-size: 24px; }
+      p { margin: 0 0 18px; color: #4b5563; line-height: 1.7; font-size: 14px; }
+      code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: #f1f5f9;
+        font-size: 13px;
+        word-break: break-all;
+      }
+      .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+      button {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #2563eb;
+        color: #ffffff;
+      }
+      button.secondary { background: #eef2f7; color: #1f2937; }
+      button:disabled { opacity: 0.6; cursor: progress; }
+      #hint { margin-top: 14px; font-size: 12px; color: #6b7280; min-height: 18px; }
+      ol { margin: 0 0 18px 18px; padding: 0; color: #4b5563; font-size: 13px; line-height: 1.9; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">桌面版 · 本地服务未连接</span>
+      <h1>屾哥漫剧还没有跑起来</h1>
+      <p>桌面版会连接本机的网页服务（默认 <code id="url"></code>）。请先在项目目录启动网页服务，再点击“重新连接”。</p>
+      <ol>
+        <li>开发调试：运行 <code>npm run dev</code>（默认 3000 端口）</li>
+        <li>生产模式：运行 <code>npm run build</code> 后再运行 <code>npm run start:prod</code></li>
+        <li>如端口不同：<code>npm run desktop -- --url=http://localhost:3010</code></li>
+      </ol>
+      <div class="actions">
+        <button id="retry">重新连接</button>
+        <button id="downloads" class="secondary">打开素材文件夹</button>
+        <button id="choose" class="secondary">选择素材目录</button>
+      </div>
+      <div id="hint"></div>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.search);
+      document.getElementById("url").textContent = params.get("url") || "http://localhost:3000";
+      const hint = document.getElementById("hint");
+      const retry = document.getElementById("retry");
+      const bridge = window.desktop;
+
+      retry.addEventListener("click", async () => {
+        if (!bridge) {
+          hint.textContent = "当前不在桌面版中运行，请直接在浏览器打开服务地址。";
+          return;
+        }
+        retry.disabled = true;
+        hint.textContent = "正在连接，首次启动可能需要几十秒…";
+        try {
+          const ok = await bridge.retry();
+          hint.textContent = ok ? "已连接" : "仍未连接，请确认服务已启动后重试。";
+        } catch {
+          hint.textContent = "连接失败，请稍后重试。";
+        } finally {
+          retry.disabled = false;
+        }
+      });
+
+      document.getElementById("downloads").addEventListener("click", () => {
+        bridge?.openDownloads();
+      });
+
+      document.getElementById("choose").addEventListener("click", () => {
+        bridge?.chooseDownloadDir();
+      });
+    </script>
+  </body>
+</html>

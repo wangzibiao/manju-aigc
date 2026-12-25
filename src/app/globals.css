@@ -1,0 +1,506 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* 构建产物不参与 Tailwind 类名扫描，避免生成的任意值类名被二次解析 */
+@source not "../../dist";
+@source not "../../.next";
+@source not "../../.next-build";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+:root {
+  --manju-font: Inter, "Microsoft YaHei", Arial, sans-serif;
+  --home-bg: #090816;
+  --home-bg-2: #131126;
+  --home-panel: rgba(27, 22, 58, 0.7);
+  --home-panel-strong: rgba(34, 26, 72, 0.86);
+  --home-line: rgba(205, 176, 255, 0.2);
+  --home-line-hot: rgba(217, 70, 239, 0.56);
+  --home-text: #f8f5ff;
+  --home-muted: #b9b0cf;
+  --home-dim: #867d9d;
+  --home-blue: #57c7ff;
+  --home-pink: #d946ef;
+  --home-violet: #a855f7;
+  --tool-bg: #f6f8fb;
+  --tool-panel: #ffffff;
+  --tool-line: #e4e7ec;
+  --tool-text: #0f172a;
+  --tool-muted: #667085;
+  --tool-blue: #155eef;
+  --tool-violet: #7c3aed;
+}
+
+body {
+  font-family: var(--manju-font);
+}
+
+.manju-home {
+  background:
+    radial-gradient(1000px 580px at 20% -10%, rgba(168, 85, 247, 0.26), transparent 66%),
+    radial-gradient(820px 500px at 88% -4%, rgba(87, 199, 255, 0.16), transparent 64%),
+    radial-gradient(720px 460px at 50% 34%, rgba(217, 70, 239, 0.08), transparent 72%),
+    var(--home-bg);
+}
+
+.manju-home-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(205, 176, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(205, 176, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(70% 55% at 50% 30%, black, transparent 75%);
+}
+
+.home-gradient-text {
+  background: linear-gradient(92deg, #ffffff 24%, #fdf7ff 52%, #efe6ff 76%, #dbeafe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-price-text {
+  background: linear-gradient(90deg, #57c7ff, #7dd3fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.manju-tool {
+  background: var(--tool-bg);
+  color: var(--tool-text);
+}
+
+.tool-gradient-text {
+  background: linear-gradient(100deg, var(--site-gradient-start, #6d28d9), var(--site-gradient-end, #8b5cf6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.site-theme-gradient {
+  background-image: linear-gradient(90deg, var(--site-gradient-start, #1e3a8a), var(--site-gradient-end, #7c3aed));
+}
+
+.site-theme-orb-start {
+  background: radial-gradient(circle, color-mix(in srgb, var(--site-gradient-start, #7c3aed) 16%, transparent), transparent 70%);
+}
+
+.site-theme-orb-end {
+  background: radial-gradient(circle, color-mix(in srgb, var(--site-gradient-end, #155eef) 12%, transparent), transparent 70%);
+}
+
+.tool-hero-dots {
+  background-image: radial-gradient(rgba(124, 58, 237, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.console-shell {
+  background: var(--tool-bg);
+}
+
+.console-sidebar-active {
+  background: linear-gradient(100deg, var(--brand), var(--brand-strong));
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--brand) 32%, transparent);
+}
+
+.console-hero {
+  background:
+    radial-gradient(320px 220px at 82% 42%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%),
+    linear-gradient(
+      112deg,
+      color-mix(in srgb, var(--brand) 5%, #fff) 0%,
+      #fff 58%,
+      color-mix(in srgb, var(--site-gradient-end, #7c3aed) 6%, #fff) 100%
+    );
+}
+
+.console-primary {
+  background: linear-gradient(100deg, var(--brand), var(--brand-strong));
+}
+
+.canvas-grid {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   设计令牌（FND-01）
+   营销层深色 / 工作台浅色共用一套语义色：
+   - brand  仅用于“要用户行动”的主按钮与关键数字
+   - ai     仅用于 AI 能力标识
+   - info   链接、导航、选中态
+   ========================================================================== */
+
+:root {
+  --brand: #ff6a00;
+  --brand-strong: #fb4512;
+  --brand-soft: #fff3ec;
+  --ai: #7c3aed;
+  --ai-soft: #f5f3ff;
+  --info: #155eef;
+  --info-soft: #eff4ff;
+  --success: #12b76a;
+  --success-soft: #ecfdf3;
+  --warning: #f59e0b;
+  --warning-soft: #fffaeb;
+  --danger: #ef4444;
+  --danger-soft: #fef3f2;
+
+  --surface: #ffffff;
+  --surface-muted: #f7f8fa;
+  --surface-sunken: #f1f3f7;
+  --hairline: #e4e7ec;
+
+  --ink-strong: #0f172a;
+  --ink: #344054;
+  --ink-muted: #667085;
+  --ink-dim: #98a2b3;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-ai: var(--ai);
+  --color-ai-soft: var(--ai-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-hairline: var(--hairline);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-dim: var(--ink-dim);
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  --shadow-pop: 0 12px 32px rgba(16, 24, 40, 0.14), 0 2px 8px rgba(16, 24, 40, 0.08);
+}
+
+/* 工作台深色主题：仅作用于 .console-shell，前台营销页保持原样 */
+html[data-mj-theme="dark"] .console-shell {
+  --brand: var(--site-primary, #ff7a2a);
+  --brand-strong: var(--site-primary-strong, #ff9455);
+  --brand-soft: color-mix(in srgb, var(--site-primary, #ff6a00) 16%, transparent);
+  --ai: var(--site-secondary, #7c3aed);
+  --ai-soft: color-mix(in srgb, var(--site-secondary, #7c3aed) 20%, transparent);
+  --info: var(--site-secondary, #155eef);
+  --info-soft: color-mix(in srgb, var(--site-secondary, #155eef) 18%, transparent);
+  --success-soft: rgba(18, 183, 106, 0.16);
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --danger-soft: rgba(239, 68, 68, 0.16);
+
+  --surface: #171a20;
+  --surface-muted: #1e232b;
+  --surface-sunken: #12151a;
+  --hairline: rgba(255, 255, 255, 0.1);
+
+  --ink-strong: #f2f4f7;
+  --ink: #d0d5dd;
+  --ink-muted: #98a2b3;
+  --ink-dim: #667085;
+
+  --tool-bg: #0f1115;
+  color-scheme: dark;
+}
+
+html[data-mj-theme="dark"] .console-shell .console-hero {
+  background:
+    radial-gradient(320px 220px at 82% 42%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%),
+    linear-gradient(112deg, #1c2027 0%, #171a20 58%, #211b17 100%);
+}
+
+html[data-mj-theme="dark"] .console-shell .canvas-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 后台统一视觉：基础层默认样式，低优先级，允许 Tailwind 工具类覆盖 */
+@layer base {
+  .admin-root {
+    --adm-bg: #f3f5f9;
+    --adm-border: #e4e9f2;
+    --adm-border-strong: #d3dbe7;
+    --adm-text: #101828;
+    --adm-text-soft: #475467;
+    --adm-muted: #7b8698;
+    --adm-primary: #2563eb;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  :where(.admin-root) :where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"])
+  ) {
+    height: 40px;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--adm-border-strong);
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 0 12px;
+    color: var(--adm-text);
+    font-size: 13px;
+    line-height: 1.4;
+    outline: none;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  :where(.admin-root) :where(select) {
+    height: 40px;
+    width: 100%;
+    min-width: 0;
+    appearance: none;
+    border: 1px solid var(--adm-border-strong);
+    border-radius: 10px;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%23667485' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px 12px;
+    padding: 0 36px 0 12px !important;
+    color: var(--adm-text);
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  :where(.admin-root) :where(textarea) {
+    min-height: 84px;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--adm-border-strong);
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 9px 12px;
+    color: var(--adm-text);
+    font-size: 13px;
+    line-height: 1.6;
+    outline: none;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    resize: vertical;
+  }
+
+  :where(.admin-root) :where(input, select, textarea):hover:not(:disabled) {
+    border-color: #b9c4d4;
+  }
+
+  :where(.admin-root) :where(input, select, textarea):focus {
+    border-color: var(--adm-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  :where(.admin-root) :where(input, select, textarea):disabled {
+    background-color: #f8fafc;
+    color: #98a2b3;
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  :where(.admin-root) :where(input, textarea)::placeholder {
+    color: #98a2b3;
+  }
+
+  :where(.admin-root) :where(tbody tr) {
+    transition: background-color 0.12s ease;
+  }
+
+  :where(.admin-root) :where(tbody tr:hover) {
+    background-color: #fafbfd;
+  }
+
+  .admin-root ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .admin-root ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+    background-color: rgba(71, 84, 103, 0.28);
+  }
+
+  .admin-root ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(71, 84, 103, 0.42);
+  }
+
+  .admin-root ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer base {
+  :where(.admin-root) :where(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--adm-primary);
+  }
+
+  :where(.admin-root) :where(button:not(:disabled)) {
+    cursor: pointer;
+  }
+}
