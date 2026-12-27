@@ -63,6 +63,9 @@ ht_api/
 .screenshots/
 vibe_images/
 logs/
+# 注意：上面的 logs/ 会连带忽略 src/app/api/admin/open-api/logs/route.ts（上游缺失的路由文件），这里显式放行
+!src/app/api/admin/open-api/logs/
+!src/app/api/admin/open-api/logs/route.ts
 tmp/
 *.log
 .tmp-*
